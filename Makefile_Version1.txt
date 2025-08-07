@@ -1,0 +1,14 @@
+CC=gcc
+CFLAGS=`mysql_config --cflags`
+LIBS=`mysql_config --libs`
+
+all: database_setup banking_app
+
+database_setup: database_setup.c
+	$(CC) $(CFLAGS) -o database_setup database_setup.c $(LIBS)
+
+banking_app: banking_app.c
+	$(CC) $(CFLAGS) -o banking_app banking_app.c $(LIBS)
+
+clean:
+	rm -f database_setup banking_app
